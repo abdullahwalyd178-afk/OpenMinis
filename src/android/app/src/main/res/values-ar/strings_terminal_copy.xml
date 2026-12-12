@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [#451] Terminal "Copy All". Translations from the iOS catalog ("Copy All", "Copied"). -->
+<!-- العربية (ar). Generated from the English base; keep keys in base order. -->
+<resources>
+    <string name="terminal_copy_all">نسخ الكل</string>
+    <string name="terminal_copied_all">تم النسخ</string>
+</resources>

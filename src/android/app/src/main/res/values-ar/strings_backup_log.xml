@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [T-android-backup-log-sanitize / T-android-backup-log-fold] Backup history
+     detail log: the note that stands for earlier lines folded away, and the
+     button that shows a long log in full. Languages without a confident
+     translation keep the English text. -->
+<!-- العربية (ar). Generated from the English base; keep keys in base order. -->
+<resources>
+    <string name="backup_history_log_omitted">حُذفت الأسطر السابقة: %1$d</string>
+    <string name="backup_history_log_show_all">عرض الكل (%1$d سطر)</string>
+</resources>

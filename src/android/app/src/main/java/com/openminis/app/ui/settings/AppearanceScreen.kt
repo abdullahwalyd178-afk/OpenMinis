@@ -260,6 +260,10 @@ private val languageOptions = listOf(
     // The app's only right-to-left language; its text is Persian but the
     // layout stays left-to-right - see LocaleWrap.forceLtr.
     LanguageOption("fa", "\uD83C\uDDEE\uD83C\uDDF7", "\u0641\u0627\u0631\u0633\u06CC"),
+    // ar: flag \uD83C\uDDF8\uD83C\uDDE6 (SA), self-name \u0627\u0644\u0639\u0631\u0628\u064A\u0629 (Arabic).
+    // Right-to-left text like Persian; the layout stays left-to-right -
+    // see LocaleWrap.forceLtr.
+    LanguageOption("ar", "\uD83C\uDDF8\uD83C\uDDE6", "\u0627\u0644\u0639\u0631\u0628\u064A\u0629"),
 )
 
 fun getAppearancePrefs(context: Context): SharedPreferences =

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [T-config-confirm-i18n] minis-config approval dialog (ConfigConfirmDialog).
+     Wording and translations copied from iOS Localizable.xcstrings
+     (ConfigConfirmSheet keys); a locale iOS lacks falls back to English. -->
+<!-- العربية (ar). Generated from the English base; keep keys in base order. -->
+<resources>
+    <string name="config_confirm_title_one">تأكيد التغيير</string>
+    <string name="config_confirm_title_many">تأكيد %1$d تغيير</string>
+    <string name="config_confirm_cancel">إلغاء</string>
+    <string name="config_confirm_apply">تطبيق</string>
+    <string name="config_confirm_reject_all">رفض الكل</string>
+    <string name="config_confirm_risk_destructive">قد يؤثر هذا في استدعاءات الأدوات اللاحقة.</string>
+    <string name="config_confirm_risk_sensitive">قابل للتراجع، لكنه يستحق نظرة سريعة.</string>
+</resources>

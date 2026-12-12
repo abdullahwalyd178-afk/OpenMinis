@@ -58,6 +58,9 @@ REQUIRED = {
     "hu": {"one", "other"},
     "cs": {"one", "few", "many", "other"},
     "fa": {"one", "other"},
+    # ar (Arabic): the full CLDR cardinal set — zero/one/two/few/many/other.
+    # few = 3..10, many = 11..99, other = 100+ and decimals.
+    "ar": {"zero", "one", "two", "few", "many", "other"},
 }
 
 # Characters that mark a translation as having drifted into the wrong language
@@ -73,6 +76,10 @@ WRONG_DIACRITICS = {
     # Persian: Farsi yeh/keheh (U+06CC/U+06A9), never the Arabic look-alikes
     # yeh/kaf (U+064A/U+0643) or teh marbuta, which break search and sorting.
     "fa": ("\u064a", "\u0643", "\u0629"),
+    # Arabic: never the Persian-only letters Farsi yeh/keheh (U+06CC/U+06A9),
+    # gaf (U+06AF), peh (U+067E), tcheh (U+0686) or jeh (U+0698) — Arabic
+    # uses yeh/kaf (U+064A/U+0643) and has no gaf/peh/tcheh/jeh.
+    "ar": ("\u06cc", "\u06a9", "\u06af", "\u067e", "\u0686", "\u0698"),
 }
 
 

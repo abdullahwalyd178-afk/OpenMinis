@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [#467] "Show full thinking" viewer. Copy All / Copied reuse terminal_copy_all / terminal_copied_all. -->
+<!-- العربية (ar). Generated from the English base; keep keys in base order. -->
+<resources>
+    <string name="thinking_show_full">إظهار التفكير كاملًا</string>
+    <string name="thinking_full_title">التفكير الكامل</string>
+    <string name="thinking_full_char_count">%1$s حرف</string>
+    <string name="thinking_full_load_more">تحميل المزيد</string>
+    <string name="thinking_full_copy_failed">طويل جدًا للنسخ</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [T-android-copy-toast-l10n] TalkBack label of a code block's copy button. -->
+<!-- العربية (ar). Generated from the English base; keep keys in base order. -->
+<resources>
+    <string name="copy_code_block">نسخ الكود</string>
+</resources>
