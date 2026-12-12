@@ -58,8 +58,9 @@ object LocaleWrap {
             config.locale = locale
         }
         // [T-fa-locale] setLocales() just derived the layout direction from
-        // the locale; keep it left-to-right (see forceLtr).
-        config.setLayoutDirection(Locale.ENGLISH)
+        // the locale; keep it left-to-right (see forceLtr). Arabic is the
+        // exception: it mirrors like a native RTL app (see forceLtr).
+        config.setLayoutDirection(if (locale.language == "ar") locale else Locale.ENGLISH)
         return base.createConfigurationContext(config)
     }
 
@@ -85,6 +86,19 @@ object LocaleWrap {
      */
     private fun forceLtr(base: Context): Context {
         if (base.resources.configuration.layoutDirection != View.LAYOUT_DIRECTION_RTL) return base
+        // [T-ar-locale] Arabic mirrors. Unlike Persian above, Arabic ships
+        // with a fully mirrored layout: Compose resolves start/end against
+        // the configuration direction, and the screens use no hardcoded
+        // left/right padding, so an Arabic user gets the native RTL
+        // arrangement (drawer, back affordance and label alignment all
+        // flip). Persian keeps the LTR layout it shipped with.
+        val primary = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            base.resources.configuration.locales[0]
+        } else {
+            @Suppress("DEPRECATION")
+            base.resources.configuration.locale
+        }
+        if (primary?.language == "ar") return base
         val ltr = Configuration().apply {
             fontScale = 0f
             setLayoutDirection(Locale.ENGLISH)

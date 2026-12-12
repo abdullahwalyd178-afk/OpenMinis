@@ -75,7 +75,7 @@
     <locale android:name="fa"/>
     <!-- Arabic. All six CLDR cardinal categories (zero/one/two/few/many/
          other) — see the REQUIRED table in the validator. Right-to-left
-         text, but the app keeps its left-to-right layout
-         (LocaleWrap.forceLtr), same as Persian, so no screen is mirrored. -->
+         text AND a mirrored layout: unlike Persian, Arabic is exempt from
+         LocaleWrap.forceLtr, so screens flip like a native RTL app. -->
     <locale android:name="ar"/>
 </locale-config>

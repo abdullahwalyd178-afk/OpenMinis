@@ -13,6 +13,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -159,7 +161,7 @@ fun MinisTheme(
     content: @Composable () -> Unit,
 ) {
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
-    val typography = scaledTypography(fontScale)
+    val typography = scaledTypography(fontScale, LocalLayoutDirection.current)
     val chatPalette = if (darkTheme) DarkChatPalette else LightChatPalette
 
     MaterialTheme(
@@ -206,26 +208,33 @@ private fun TextStyle.scale(factor: Float): TextStyle =
  * would follow an RTL paragraph to the right edge) keeps every label where it
  * sits today. For left-to-right text both are what it already had.
  */
-private fun TextStyle.bidi(): TextStyle =
-    copy(textDirection = TextDirection.Content, textAlign = TextAlign.Left)
+private fun TextStyle.bidi(layoutDirection: LayoutDirection): TextStyle =
+    copy(
+        textDirection = TextDirection.Content,
+        // [T-ar-locale] Under a mirrored (Arabic) layout, labels align to
+        // the start edge like a native RTL app. Under the LTR layout every
+        // other language keeps — Persian included — Left preserves exactly
+        // where labels sit today.
+        textAlign = if (layoutDirection == LayoutDirection.Rtl) TextAlign.Start else TextAlign.Left,
+    )
 
-private fun scaledTypography(factor: Float): Typography {
+private fun scaledTypography(factor: Float, layoutDirection: LayoutDirection): Typography {
     val base = Typography()
     return Typography(
-        displayLarge = base.displayLarge.scale(factor).bidi(),
-        displayMedium = base.displayMedium.scale(factor).bidi(),
-        displaySmall = base.displaySmall.scale(factor).bidi(),
-        headlineLarge = base.headlineLarge.scale(factor).bidi(),
-        headlineMedium = base.headlineMedium.scale(factor).bidi(),
-        headlineSmall = base.headlineSmall.scale(factor).bidi(),
-        titleLarge = base.titleLarge.scale(factor).bidi(),
-        titleMedium = base.titleMedium.scale(factor).bidi(),
-        titleSmall = base.titleSmall.scale(factor).bidi(),
-        bodyLarge = base.bodyLarge.scale(factor).bidi(),
-        bodyMedium = base.bodyMedium.scale(factor).bidi(),
-        bodySmall = base.bodySmall.scale(factor).bidi(),
-        labelLarge = base.labelLarge.scale(factor).bidi(),
-        labelMedium = base.labelMedium.scale(factor).bidi(),
-        labelSmall = base.labelSmall.scale(factor).bidi(),
+        displayLarge = base.displayLarge.scale(factor).bidi(layoutDirection),
+        displayMedium = base.displayMedium.scale(factor).bidi(layoutDirection),
+        displaySmall = base.displaySmall.scale(factor).bidi(layoutDirection),
+        headlineLarge = base.headlineLarge.scale(factor).bidi(layoutDirection),
+        headlineMedium = base.headlineMedium.scale(factor).bidi(layoutDirection),
+        headlineSmall = base.headlineSmall.scale(factor).bidi(layoutDirection),
+        titleLarge = base.titleLarge.scale(factor).bidi(layoutDirection),
+        titleMedium = base.titleMedium.scale(factor).bidi(layoutDirection),
+        titleSmall = base.titleSmall.scale(factor).bidi(layoutDirection),
+        bodyLarge = base.bodyLarge.scale(factor).bidi(layoutDirection),
+        bodyMedium = base.bodyMedium.scale(factor).bidi(layoutDirection),
+        bodySmall = base.bodySmall.scale(factor).bidi(layoutDirection),
+        labelLarge = base.labelLarge.scale(factor).bidi(layoutDirection),
+        labelMedium = base.labelMedium.scale(factor).bidi(layoutDirection),
+        labelSmall = base.labelSmall.scale(factor).bidi(layoutDirection),
     )
 }
